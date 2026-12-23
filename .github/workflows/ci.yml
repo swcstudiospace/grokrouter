@@ -33,6 +33,7 @@ jobs:
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: grokrouter-macos
+          retention-days: 14
           path: |
             build/grokrouter-*-macos.zip
             build/grokrouter-*-macos.zip.sha256
@@ -66,8 +67,13 @@ jobs:
           npm run build:windows -- x64
           npm run build:windows -- arm64
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        # About 580 MB per run, so pull requests build but do not store it.
+        # For a branch build, run this workflow on the branch by hand. The build
+        # steps above stay on pull requests: they are what verifies the packages.
+        if: github.event_name != 'pull_request'
         with:
           name: grokrouter-windows
+          retention-days: 7
           path: |
             build/grokrouter-*-windows-x64.zip
             build/grokrouter-*-windows-x64.zip.sha256
