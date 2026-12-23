@@ -68,7 +68,8 @@ jobs:
           npm run build:windows -- arm64
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         # About 580 MB per run, so pull requests build but do not store it.
-        # For a branch build, run this workflow on the branch by hand.
+        # For a branch build, run this workflow on the branch by hand. The build
+        # steps above stay on pull requests: they are what verifies the packages.
         if: github.event_name != 'pull_request'
         with:
           name: grokrouter-windows
