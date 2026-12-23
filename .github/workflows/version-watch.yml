@@ -111,7 +111,7 @@ jobs:
     if: needs.watch.outputs.exit == '2' && needs.watch.outputs.drafted == 'false' && vars.GROKBOT_PROBE_RUNNER == 'true'
     # The runner lives inside a dedicated Grok Bot computer that never gets
     # GrokRouter installed, so its host is the untouched stock build.
-    runs-on: [self-hosted, grokbot-box]
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     # A Bot computer that is asleep leaves the job queued; a newer daily run
     # replaces it instead of piling up.
